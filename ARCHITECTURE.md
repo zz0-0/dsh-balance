@@ -7,6 +7,7 @@
 - 价格表从官方页面抓，不硬编码；缓存 6 小时。解析失败保留旧缓存，面板标 `缓存/默认`。
 - 峰时：北京工作日 **09:00–12:00 / 14:00–18:00**；周末谷时；节假日日历默认不抓，只有 `DSH_BALANCE_HOLIDAYS=1` 才发第三方请求。
 - 账本 `~/.dsh/.dsh-balance-costs.json` 只追加：每条记 `lastSeq`、`pricingVersions`、`calendarVersions`；再次扫描只算 `seq > lastSeq`，已记花费不重算。
+- 启动扫描不重读未变会话：账本每条记存储层的 `revision`（`sessionPersistence.list()` 的修订号），非 live 且 revision 未变的会话跳过全文读取；live 会话照读。旧账本没有 revision 时，只有文件修改时间明显早于账本 `updatedAt` 的条目才直接回填 revision，否则读一次后写入。
 - 币种：成本同时存 CNY / USD；显示主币种 = API 返回的最大非零余额（CNY 平手优先）；只有 USD 时用 USD 价格表和 `$`。
 - `granted` 到期：API 只报未过期总额；面板保留该行（空时 `0`）并链到 Billing。
 - API key 只在 host；浏览器永远拿不到。
