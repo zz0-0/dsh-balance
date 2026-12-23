@@ -42,9 +42,8 @@ footer; the capture predates that move.*
 
 ## Requirements
 
-- **DSH 0.2.x** (0.2.1 and 0.2.2 lines) with the web profile. Tested with
-  `0.2.2-rc.1`; the package declares
-  `engines.dsh = ">=0.2.1-0 <0.3.0-0"` and DSH refuses to mount it on other
+- **DSH 0.4.0-alpha.1** with the web profile. The package declares
+  `engines.dsh = "^0.4.0-alpha.1"` and DSH refuses to mount it on other
   lines.
 - Node.js `^22.19.0 || >=24.0.0` (the DSH requirement).
 - A DeepSeek API key configured in DSH's credentials as `DEEPSEEK_API_KEY`.
@@ -136,7 +135,7 @@ Pricing fetch, peak windows, the append-only ledger, currency handling, and the 
 - **Plugin not visible after install** — restart the `dsh web` process and
   hard-refresh the browser. Verify the profile lists the plugin.
 - **Install refused with an incompatible-version error** — the package declares
-  `engines.dsh` for the DSH 0.2.x line only; update the plugin or DSH.
+  `engines.dsh` for the DSH 0.4.x line only; update the plugin or DSH.
 
 ## Development
 

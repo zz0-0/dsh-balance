@@ -32,9 +32,8 @@ Web 插件：在侧边栏底部的一行读数里显示 **DeepSeek 账户真实�
 
 ## 环境要求
 
-- **DSH 0.2.x**（0.2.1 与 0.2.2 线），并启用 Web profile。已在 `0.2.2-rc.1`
-  上测试；包内声明 `engines.dsh = ">=0.2.1-0 <0.3.0-0"`，其他版本线上 DSH 会
-  拒绝挂载。
+- **DSH 0.4.0-alpha.1**，并启用 Web profile；包内声明
+  `engines.dsh = "^0.4.0-alpha.1"`，其他版本线上 DSH 会拒绝挂载。
 - Node.js `^22.19.0 || >=24.0.0`（DSH 的要求）。
 - 在 DSH 凭据中配置名为 `DEEPSEEK_API_KEY` 的 DeepSeek API Key。
 
@@ -114,7 +113,7 @@ systemctl --user restart dsh-web
 - **没有通知** — 未给 DSH 站点授予通知权限，或标签页已关闭。
 - **安装后看不到插件** — 重启 `dsh web` 进程并硬刷新浏览器；确认 profile 中已列出
   该插件。
-- **安装被拒绝并提示版本不兼容** — 包内 `engines.dsh` 只声明支持 DSH 0.2.x
+- **安装被拒绝并提示版本不兼容** — 包内 `engines.dsh` 只声明支持 DSH 0.4.x
   线；升级插件或 DSH。
 
 ## 开发
